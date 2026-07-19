@@ -1,0 +1,1290 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tanowitz Strategies</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --slate: #2C3A47;
+      --slate-light: #3D4F5E;
+      --amber: #EDA020;
+      --amber-dark: #C8891A;
+      --warm-white: #F0EDE8;
+      --off-white: #F8F5F1;
+      --body: #2C3A47;
+      --muted: #5C6E7E;
+      --border: rgba(44, 58, 71, 0.12);
+      --max-w: 720px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--warm-white);
+      color: var(--body);
+      font-size: 17px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── NAV ───────────────────────────────────────────────── */
+    nav {
+      background: var(--slate);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 2px solid var(--amber);
+    }
+
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+    }
+
+    .nav-logo {
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: .12em;
+      color: var(--warm-white);
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: .04em;
+      color: rgba(240, 237, 232, 0.7);
+      text-decoration: none;
+      padding-bottom: 2px;
+      border-bottom: 1px solid transparent;
+      transition: color .2s, border-color .2s;
+      cursor: pointer;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--warm-white);
+      border-bottom-color: var(--amber);
+    }
+
+    /* ── PAGE SECTIONS ─────────────────────────────────────── */
+    .page {
+      display: none;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    /* ── HOME ──────────────────────────────────────────────── */
+    .hero {
+      background: var(--slate);
+      padding: 96px 32px 88px;
+    }
+
+    .hero-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+    }
+
+    .hero-kicker {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .14em;
+      color: var(--amber);
+      text-transform: uppercase;
+      margin-bottom: 28px;
+    }
+
+    .hero-quote {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 28px;
+      font-weight: 400;
+      font-style: italic;
+      line-height: 1.45;
+      color: var(--warm-white);
+      margin-bottom: 28px;
+      max-width: 620px;
+    }
+
+    .hero-sub {
+      font-size: 16px;
+      font-weight: 300;
+      line-height: 1.75;
+      color: rgba(240, 237, 232, 0.72);
+      max-width: 560px;
+      margin-bottom: 40px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--amber);
+      color: var(--slate);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: .06em;
+      padding: 12px 28px;
+      border-radius: 3px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background .2s;
+      border: none;
+    }
+
+    .btn:hover {
+      background: var(--amber-dark);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--amber);
+      border: 1px solid var(--amber);
+    }
+
+    .btn-outline:hover {
+      background: var(--amber);
+      color: var(--slate);
+    }
+
+    /* Practice areas */
+    .practices {
+      background: var(--off-white);
+      padding: 80px 32px;
+    }
+
+    .practices-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .14em;
+      color: var(--amber);
+      text-transform: uppercase;
+      margin-bottom: 40px;
+    }
+
+    .practice-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+      background: var(--border);
+    }
+
+    .practice-card {
+      background: var(--warm-white);
+      padding: 32px 28px;
+      cursor: pointer;
+      transition: background .15s;
+    }
+
+    .practice-card:hover {
+      background: #EBE7E1;
+    }
+
+    .practice-card h3 {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--slate);
+      margin-bottom: 10px;
+      line-height: 1.35;
+    }
+
+    .practice-card p {
+      font-size: 14px;
+      line-height: 1.65;
+      color: var(--muted);
+    }
+
+    .practice-arrow {
+      display: inline-block;
+      margin-top: 14px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--amber);
+      letter-spacing: .04em;
+    }
+
+    /* Trust Issues strip */
+    .trust-strip {
+      background: var(--slate);
+      padding: 72px 32px;
+    }
+
+    .trust-strip-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+    }
+
+    .trust-strip .section-label {
+      color: var(--amber);
+      margin-bottom: 32px;
+    }
+
+    .post-list {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      margin-bottom: 36px;
+    }
+
+    .post-item {
+      padding-bottom: 24px;
+      border-bottom: 1px solid rgba(240, 237, 232, 0.12);
+    }
+
+    .post-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .post-title {
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--warm-white);
+      margin-bottom: 5px;
+      text-decoration: none;
+      display: block;
+      line-height: 1.4;
+    }
+
+    .post-title:hover {
+      color: var(--amber);
+    }
+
+    .post-desc {
+      font-size: 14px;
+      color: rgba(240, 237, 232, 0.6);
+      line-height: 1.6;
+    }
+
+    /* Home CTA */
+    .home-cta {
+      background: var(--warm-white);
+      padding: 80px 32px;
+      text-align: center;
+    }
+
+    .home-cta p {
+      font-family: 'Lora', serif;
+      font-size: 20px;
+      font-style: italic;
+      color: var(--slate);
+      max-width: 560px;
+      margin: 0 auto 32px;
+      line-height: 1.55;
+    }
+
+    /* ── WORK ──────────────────────────────────────────────── */
+    .work-header {
+      background: var(--slate);
+      padding: 64px 32px 56px;
+    }
+
+    .work-header-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+    }
+
+    .work-header h1 {
+      font-family: 'Lora', serif;
+      font-size: 36px;
+      font-weight: 400;
+      color: var(--warm-white);
+      line-height: 1.25;
+    }
+
+    .work-sections {
+      padding: 0 32px;
+    }
+
+    .work-section {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 64px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .work-section:last-child {
+      border-bottom: none;
+    }
+
+    .work-area {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .14em;
+      color: var(--amber);
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .work-section h2 {
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--slate);
+      margin-bottom: 24px;
+      line-height: 1.3;
+    }
+
+    .work-section p {
+      font-size: 16px;
+      line-height: 1.78;
+      color: var(--body);
+      margin-bottom: 18px;
+    }
+
+    .work-section p:last-child {
+      margin-bottom: 0;
+    }
+
+    .proof {
+      font-size: 15px;
+      line-height: 1.7;
+      color: var(--muted);
+      font-style: italic;
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    .proof strong {
+      font-style: normal;
+      font-weight: 500;
+      color: var(--slate);
+    }
+
+    /* ── ABOUT ─────────────────────────────────────────────── */
+    .about-header {
+      background: var(--slate);
+      padding: 64px 32px 56px;
+    }
+
+    .about-header-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+    }
+
+    .about-header h1 {
+      font-family: 'Lora', serif;
+      font-size: 36px;
+      font-weight: 400;
+      color: var(--warm-white);
+    }
+
+    .about-body {
+      padding: 64px 32px;
+    }
+
+    .about-body-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+    }
+
+    .about-body p {
+      font-size: 17px;
+      line-height: 1.8;
+      color: var(--body);
+      margin-bottom: 24px;
+    }
+
+    .about-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .about-divider {
+      width: 40px;
+      height: 2px;
+      background: var(--amber);
+      margin: 40px 0;
+    }
+
+    .credentials {
+      background: var(--off-white);
+      padding: 56px 32px;
+      margin-top: 64px;
+    }
+
+    .credentials-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+    }
+
+    .credentials .section-label {
+      margin-bottom: 28px;
+    }
+
+    .cred-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .cred-item {
+      display: flex;
+      gap: 16px;
+      align-items: baseline;
+    }
+
+    .cred-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--amber);
+      flex-shrink: 0;
+      margin-top: 8px;
+    }
+
+    .cred-item p {
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--body);
+    }
+
+    .cred-item strong {
+      font-weight: 600;
+    }
+
+    /* ── WRITING ────────────────────────────────────────────── */
+    .writing-header {
+      background: var(--slate);
+      padding: 64px 32px 56px;
+    }
+
+    .writing-header-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+    }
+
+    .writing-header h1 {
+      font-family: 'Lora', serif;
+      font-size: 36px;
+      font-weight: 400;
+      color: var(--warm-white);
+      margin-bottom: 16px;
+    }
+
+    .writing-header p {
+      font-size: 16px;
+      color: rgba(240, 237, 232, 0.72);
+      max-width: 520px;
+      line-height: 1.7;
+    }
+
+    .writing-body {
+      padding: 64px 32px;
+    }
+
+    .writing-body-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+    }
+
+    .writing-body>.writing-body-inner>p {
+      font-size: 17px;
+      line-height: 1.8;
+      color: var(--body);
+      margin-bottom: 20px;
+    }
+
+    .posts-header {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .14em;
+      color: var(--amber);
+      text-transform: uppercase;
+      margin: 48px 0 28px;
+      padding-top: 48px;
+      border-top: 1px solid var(--border);
+    }
+
+    .writing-post-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .writing-post {
+      padding: 24px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .writing-post:last-child {
+      border-bottom: none;
+    }
+
+    .writing-post-date {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+      font-weight: 400;
+    }
+
+    .writing-post h3 {
+      font-size: 17px;
+      font-weight: 500;
+      color: var(--slate);
+      margin-bottom: 8px;
+      line-height: 1.35;
+    }
+
+    .writing-post h3 a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .writing-post h3 a:hover {
+      color: var(--amber-dark);
+    }
+
+    .writing-post p {
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--muted);
+    }
+
+    .substack-cta {
+      background: var(--slate);
+      padding: 56px 32px;
+      margin-top: 64px;
+    }
+
+    .substack-cta-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+    }
+
+    .substack-cta p {
+      font-size: 16px;
+      color: rgba(240, 237, 232, 0.8);
+      line-height: 1.6;
+      max-width: 420px;
+    }
+
+    .substack-cta a.btn {
+      flex-shrink: 0;
+    }
+
+    /* ── CONTACT ────────────────────────────────────────────── */
+    .contact-header {
+      background: var(--slate);
+      padding: 64px 32px 56px;
+    }
+
+    .contact-header-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+    }
+
+    .contact-header h1 {
+      font-family: 'Lora', serif;
+      font-size: 36px;
+      font-weight: 400;
+      color: var(--warm-white);
+      margin-bottom: 16px;
+    }
+
+    .contact-header p {
+      font-size: 16px;
+      color: rgba(240, 237, 232, 0.72);
+      max-width: 540px;
+      line-height: 1.75;
+    }
+
+    .contact-body {
+      padding: 64px 32px;
+    }
+
+    .contact-body-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group label {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .06em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      color: var(--body);
+      background: var(--off-white);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      padding: 10px 14px;
+      outline: none;
+      transition: border-color .2s;
+      width: 100%;
+      line-height: 1.5;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--amber);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    .contact-info {
+      padding-top: 8px;
+    }
+
+    .contact-info h3 {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .contact-email {
+      font-size: 18px;
+      font-weight: 500;
+      color: var(--slate);
+      text-decoration: none;
+      display: block;
+      margin-bottom: 32px;
+    }
+
+    .contact-email:hover {
+      color: var(--amber-dark);
+    }
+
+    .contact-info-note {
+      font-size: 14px;
+      line-height: 1.7;
+      color: var(--muted);
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* ── FOOTER ─────────────────────────────────────────────── */
+    footer {
+      background: var(--slate);
+      padding: 32px;
+      border-top: 1px solid rgba(240, 237, 232, 0.08);
+    }
+
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .footer-logo {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .1em;
+      color: rgba(240, 237, 232, 0.5);
+      text-transform: uppercase;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .footer-links a {
+      font-size: 12px;
+      color: rgba(240, 237, 232, 0.4);
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .footer-links a:hover {
+      color: rgba(240, 237, 232, 0.8);
+    }
+
+    /* ── RESPONSIVE ─────────────────────────────────────────── */
+    @media (max-width: 680px) {
+      .nav-inner {
+        padding: 0 20px;
+      }
+
+      .nav-links {
+        gap: 20px;
+      }
+
+      .nav-links a {
+        font-size: 12px;
+      }
+
+      .hero {
+        padding: 64px 20px 56px;
+      }
+
+      .hero-quote {
+        font-size: 22px;
+      }
+
+      .practices {
+        padding: 56px 20px;
+      }
+
+      .practice-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .trust-strip {
+        padding: 56px 20px;
+      }
+
+      .work-sections,
+      .about-body,
+      .writing-body,
+      .contact-body {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+
+      .work-header,
+      .about-header,
+      .writing-header,
+      .contact-header {
+        padding: 48px 20px 40px;
+      }
+
+      .contact-body-inner {
+        grid-template-columns: 1fr;
+        gap: 48px;
+      }
+
+      .substack-cta {
+        padding: 48px 20px;
+      }
+
+      .substack-cta-inner {
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        gap: 16px;
+        text-align: center;
+      }
+
+      .footer-links {
+        gap: 20px;
+      }
+
+      .credentials {
+        padding: 48px 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ── NAVIGATION ─────────────────────────────────────────── -->
+  <nav>
+    <div class="nav-inner">
+      <span class="nav-logo" onclick="showPage('home')">Tanowitz Strategies</span>
+      <ul class="nav-links">
+        <li><a onclick="showPage('home')" class="active" id="nav-home">Home</a></li>
+        <li><a onclick="showPage('work')" id="nav-work">Work</a></li>
+        <li><a onclick="showPage('about')" id="nav-about">About</a></li>
+        <li><a onclick="showPage('writing')" id="nav-writing">Writing</a></li>
+        <li><a onclick="showPage('contact')" id="nav-contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ══════════════════════════════════════════════════════════
+     HOME
+════════════════════════════════════════════════════════════ -->
+  <section class="page active" id="page-home">
+
+    <div class="hero">
+      <div class="hero-inner">
+        <p class="hero-kicker">Strategic Communications</p>
+        <p class="hero-quote">Tell Your Story. Be Heard</p>
+        <p class="hero-sub">The gap between what your organization knows and what your audience hears is the problem
+          holding everything else back.</p>
+        <p class="hero-sub">You can have a great brand and deep messaging, but the people who fund, regulate, or depend
+          on your work still don’t “get it.”
+        <p class="hero-sub">I close that gap.</p>
+        <span class="btn" onclick="showPage('contact')">Let's talk</span>
+      </div>
+    </div>
+
+    <div class="practices">
+      <div class="practices-inner">
+        <p class="section-label">Four Practice Areas</p>
+        <div class="practice-grid">
+
+          <div class="practice-card" onclick="showPage('work')">
+            <h3>Economic Development &amp; Place Communications</h3>
+            <p>For organizations helping regions grow, transition, and tell their own story — before the national
+              narrative gets there first.</p>
+            <span class="practice-arrow">Read more →</span>
+          </div>
+
+          <div class="practice-card" onclick="showPage('work')">
+            <h3>Cleantech &amp; Climate Communications</h3>
+            <p>For clean energy agencies, climate researchers, and environmental advocates making the case before it
+              becomes a crisis story.</p>
+            <span class="practice-arrow">Read more →</span>
+          </div>
+
+          <div class="practice-card" onclick="showPage('work')">
+            <h3>AI &amp; Information-Market Policy Communications</h3>
+            <p>For publishers, journalism funders, and policymakers navigating the economics of AI before the market
+              tips.</p>
+            <span class="practice-arrow">Read more →</span>
+          </div>
+
+          <div class="practice-card" onclick="showPage('work')">
+            <h3>Research-Driven Thought Leadership</h3>
+            <p>For institutions whose research can change how decisions get made — if the right people actually see it.
+            </p>
+            <span class="practice-arrow">Read more →</span>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <div class="trust-strip">
+      <div class="trust-strip-inner">
+        <p class="section-label">From Trust Issues</p>
+        <div class="post-list">
+          <div class="post-item">
+            <a class="post-title" href="https://issuesoftrust.substack.com/p/will-local-news-emerge-as-the-bulwark"
+              target="_blank">Will local news emerge as the bulwark of truth?</a>
+            <p class="post-desc">In a world filled with AI deepfakes and leaders that have us questioning our own
+              reality, local news has a chance to rise and give us something real.</p>
+          </div>
+          <div class="post-item">
+            <a class="post-title" href="https://issuesoftrust.substack.com/p/we-need-ai-regulation-but-we-also"
+              target="_blank">We need AI regulation, but we also need to get it right</a>
+            <p class="post-desc">New York's FAIR news act raises a lot of questions — and not all of them have easy
+              answers.</p>
+          </div>
+          <div class="post-item">
+            <a class="post-title" href="https://issuesoftrust.substack.com/p/if-chatbots-replace-search-who-pays"
+              target="_blank">If chatbots replace search, who pays for the news?</a>
+            <p class="post-desc">AI is the future of information. Journalism is its infrastructure. The two facts are in
+              direct tension.</p>
+          </div>
+        </div>
+        <a href="https://issuesoftrust.substack.com" target="_blank" class="btn btn-outline">Read Trust Issues</a>
+      </div>
+    </div>
+
+    <div class="home-cta">
+      <p>If what I've described sounds like your situation, let's talk.</p>
+      <span class="btn" onclick="showPage('contact')">Get in touch</span>
+    </div>
+
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════
+     WORK
+════════════════════════════════════════════════════════════ -->
+  <section class="page" id="page-work">
+
+    <div class="work-header">
+      <div class="work-header-inner">
+        <p class="hero-kicker" style="margin-bottom:20px;">Work</p>
+        <h1>Four areas. One thread.</h1>
+      </div>
+    </div>
+
+    <div class="work-sections">
+
+      <div class="work-section">
+        <p class="work-area">Economic Development &amp; Place Communications</p>
+        <p>The national story about a place is almost never the right story. Economic data captures what already
+          happened, not what's happening now. Survey data misses the coalition that's forming, the anchor institution
+          that's changing its strategy, the neighborhood that's turning before any indicator shows it.</p>
+        <p>The organizations that understand this — economic development agencies, place-based coalitions, regional
+          institutions managing transitions — often struggle to translate what they know. Their funders want a metric.
+          Their elected officials want a narrative. Their neighbors want to know they've been heard.</p>
+        <p>I help bridge that gap. Not by softening the data, but by telling the story the data can't.</p>
+        <p class="proof"><strong>Proof:</strong> Field reporting and narrative strategy for Coalfield Development on
+          Appalachian economic transition. Stakeholder communications and mode-shift strategy for the Kendall Square
+          Association and Massport. Twelve years as Chair of the Newton Economic Development Commission, where the work
+          was never just about the numbers.</p>
+      </div>
+
+      <div class="work-section">
+        <p class="work-area">Cleantech &amp; Climate Communications</p>
+        <p>Most climate risk doesn't arrive as a crisis. It builds slowly, in ways that don't make the news until it's
+          too late to change course. The organizations working to change that trajectory know this better than anyone.
+        </p>
+        <p>The problem is that their audiences often don't. A funder wants to see a clear theory of change. A regulator
+          wants a manageable risk. A community wants to know what this means for their energy bill and their
+          neighborhood.</p>
+        <p>Getting those audiences to a shared understanding — before the situation becomes a crisis story — is the
+          work.</p>
+        <p class="proof"><strong>Proof:</strong> Communications leadership at Greentown Labs, one of the world's largest
+          clean energy incubators. HKS coursework in crisis and risk communication, clean energy policy, and climate
+          mitigation and adaptation planning.</p>
+      </div>
+
+      <div class="work-section">
+        <p class="work-area">AI &amp; Information-Market Policy Communications</p>
+        <p>The economics of AI are moving faster than the policy. Publishers, journalism funders, and policymakers are
+          trying to make decisions about content licensing, usage rights, and platform governance in real time, without
+          a clear framework for what the market actually looks like.</p>
+        <p>Most communications in this space defaults to either alarm or boosterism. Neither helps anyone make a
+          decision.</p>
+        <p>I help organizations working here develop a clear point of view on what's happening, explain it to the
+          audiences who need to act on it, and do so before the market tips.</p>
+        <p class="proof"><strong>Proof:</strong> "Feeding the Machine," an original market-structure proposal on AI
+          usage-rights licensing developed through the Harvard Kennedy School Media and Redistribution Fellowship. HKS
+          coursework in platform competition, antitrust, and comparative AI regulation across the US, EU, and China.
+          Ongoing analysis at <a href="https://issuesoftrust.substack.com" target="_blank"
+            style="color:var(--amber-dark);">Trust Issues</a>.</p>
+      </div>
+
+      <div class="work-section">
+        <p class="work-area">Research-Driven Thought Leadership</p>
+        <p>Research institutions, policy think tanks, and university-based centers produce work that can genuinely
+          change how decisions get made. Most of it never reaches the right audience.</p>
+        <p>Part of that is a distribution problem. Part of it is a translation problem — the gap between what the
+          research actually says and what a policy, funder, or general audience can act on. And part of it is a
+          credibility problem: in an information environment where everyone claims to have data, the institutions that
+          do rigorous work need to make that distinction visible.</p>
+        <p>I read the research, understand the methodology, and help organizations explain what it means and why it
+          matters — without softening the finding or losing the argument.</p>
+        <p class="proof"><strong>Proof:</strong> Financial and lobbying-disclosure analysis of national advocacy
+          organizations. Published op-eds and columns translating economic and policy research for general audiences.
+          MPA at the Harvard Kennedy School with a focus on competition policy and technology governance.</p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════
+     ABOUT
+════════════════════════════════════════════════════════════ -->
+  <section class="page" id="page-about">
+
+    <div class="about-header">
+      <div class="about-header-inner">
+        <p class="hero-kicker" style="margin-bottom:20px;">About</p>
+        <h1>Chuck Tanowitz</h1>
+      </div>
+    </div>
+
+    <div class="about-body">
+      <div class="about-body-inner">
+
+        <p>I started my career in a hotel conference room.</p>
+        <p>I was covering local elections in New York — the kind that happen in off years, in small towns, where the
+          election night party turns out to be the candidate sitting alone next to a phone. I went to local television
+          because I thought that was where the real work happened.</p>
+        <p>It wasn't. I spent years writing stories designed to keep people watching through the next commercial break,
+          not stories that helped them understand the world around them. Eventually I left.</p>
+
+        <div class="about-divider"></div>
+
+        <p>What came next was twenty years in communications, mostly in technology and innovation. I ran communications
+          for companies and organizations building things that mattered — clean energy startups, innovation districts,
+          economic development initiatives — and kept running into the same problem. The work was real. The people doing
+          it were serious. But the gap between what they knew and what their funders, regulators, and neighbors
+          understood was costing them.</p>
+        <p>I kept trying to close it.</p>
+
+        <div class="about-divider"></div>
+
+        <p>In 2024, I went back to school to understand why the gap exists. I completed a Master of Public
+          Administration at the Harvard Kennedy School, focused on competition policy, technology governance, and the
+          economics of information markets. The degree didn't change what I do. It sharpened my understanding of where
+          the work actually happens and why it matters.</p>
+
+        <div class="about-divider"></div>
+
+        <p>I write about trust — who has it, who doesn't, and what happens when the gap between reality and public
+          understanding gets too wide — at <a href="https://issuesoftrust.substack.com" target="_blank"
+            style="color:var(--amber-dark);text-decoration:underline;text-underline-offset:3px;">Trust Issues</a>, my
+          Substack on the information economy and the institutions that shape it.</p>
+
+      </div>
+    </div>
+
+    <div class="credentials">
+      <div class="credentials-inner">
+        <p class="section-label">Background</p>
+        <div class="cred-list">
+          <div class="cred-item">
+            <div class="cred-dot"></div>
+            <p><strong>Master of Public Administration</strong>, Harvard Kennedy School — competition policy, technology
+              governance, information markets</p>
+          </div>
+          <div class="cred-item">
+            <div class="cred-dot"></div>
+            <p><strong>Chair</strong>, Newton Economic Development Commission — twelve years leading place-based
+              economic strategy</p>
+          </div>
+          <div class="cred-item">
+            <div class="cred-dot"></div>
+            <p><strong>Director</strong>, N-Squared Innovation District — stakeholder communications and coalition
+              strategy</p>
+          </div>
+          <div class="cred-item">
+            <div class="cred-dot"></div>
+            <p><strong>Communications leadership</strong>, Greentown Labs — one of the world's largest clean energy
+              incubators</p>
+          </div>
+          <div class="cred-item">
+            <div class="cred-dot"></div>
+            <p><strong>Twenty years</strong> in technology and innovation communications, across startups, nonprofits,
+              and economic development organizations</p>
+          </div>
+          <div class="cred-item">
+            <div class="cred-dot"></div>
+            <p><strong>Journalism background</strong> in local radio and television — Columbia Journalism School</p>
+          </div>
+          <div class="cred-item">
+            <div class="cred-dot"></div>
+            <p><strong>Media and Redistribution Fellow</strong>, Harvard Kennedy School Shorenstein Center</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════
+     WRITING
+════════════════════════════════════════════════════════════ -->
+  <section class="page" id="page-writing">
+
+    <div class="writing-header">
+      <div class="writing-header-inner">
+        <p class="hero-kicker" style="margin-bottom:20px;">Writing</p>
+        <h1>Trust Issues</h1>
+        <p>A Substack on how trust functions — or doesn't — in the information markets, policy environments, and
+          institutions I work inside every day.</p>
+      </div>
+    </div>
+
+    <div class="writing-body">
+      <div class="writing-body-inner">
+
+        <p>I started writing Trust Issues because I kept having the same conversation.</p>
+        <p>Someone would describe a problem — with AI and journalism, with economic transition, with how a research
+          finding was landing — and I'd realize the problem wasn't actually a communications problem. It was a trust
+          problem. The right people didn't believe the right organizations. The right information wasn't reaching the
+          people who needed to act on it.</p>
+        <p>Trust Issues is where I work through those questions in public. It's not a newsletter about communications
+          strategy. It's a newsletter about how trust functions — or doesn't — in the information markets, policy
+          environments, and institutions I work inside every day.</p>
+
+        <p class="posts-header">Recent posts</p>
+
+        <div class="writing-post-list">
+
+          <div class="writing-post">
+            <p class="writing-post-date">June 15, 2026</p>
+            <h3><a href="https://issuesoftrust.substack.com/p/the-bus-is-just-the-start" target="_blank">The bus is just
+                the start</a></h3>
+            <p>You may have read my piece on how the 71 bus becomes a bit of a micro-community. The truth is, I love
+              people watching and the bus offers a front row seat.</p>
+          </div>
+
+          <div class="writing-post">
+            <p class="writing-post-date">June 11, 2026</p>
+            <h3><a href="https://issuesoftrust.substack.com/p/we-need-ai-regulation-but-we-also" target="_blank">We need
+                AI regulation, but we also need to get it right</a></h3>
+            <p>New York's FAIR news act raises a lot of questions — and not all of them have easy answers.</p>
+          </div>
+
+          <div class="writing-post">
+            <p class="writing-post-date">June 4, 2026</p>
+            <h3><a href="https://issuesoftrust.substack.com/p/will-local-news-emerge-as-the-bulwark"
+                target="_blank">Will local news emerge as the bulwark of truth?</a></h3>
+            <p>In a world filled with AI deepfakes and leaders that have us questioning our own reality, local news has
+              a chance to rise and give us something real.</p>
+          </div>
+
+          <div class="writing-post">
+            <p class="writing-post-date">February 19, 2026</p>
+            <h3><a href="https://issuesoftrust.substack.com/p/if-chatbots-replace-search-who-pays" target="_blank">If
+                chatbots replace search, who pays for the news?</a></h3>
+            <p>AI is the future of information. Journalism is its infrastructure. The two facts are in direct tension.
+            </p>
+          </div>
+
+          <div class="writing-post">
+            <p class="writing-post-date">January 7, 2026</p>
+            <h3><a href="https://issuesoftrust.substack.com/p/the-story-youll-never-see" target="_blank">The stories
+                you'll never read</a></h3>
+            <p>How power is quietly rewriting American news — and what it means for the organizations trying to hold it
+              accountable.</p>
+          </div>
+
+          <div class="writing-post">
+            <p class="writing-post-date">March 9, 2026</p>
+            <h3><a href="https://issuesoftrust.substack.com/p/a-judge-said-claude-isnt-human-anthropic"
+                target="_blank">A judge said Claude isn't human. Anthropic isn't so sure.</a></h3>
+            <p>A federal ruling on attorney-client privilege offers a glimpse into the AI consciousness debate.</p>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+
+    <div class="substack-cta">
+      <div class="substack-cta-inner">
+        <p>New posts on AI, journalism, information markets, and the economics of trust. Free to subscribe.</p>
+        <a href="https://issuesoftrust.substack.com" target="_blank" class="btn">Subscribe on Substack</a>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════
+     CONTACT
+════════════════════════════════════════════════════════════ -->
+  <section class="page" id="page-contact">
+
+    <div class="contact-header">
+      <div class="contact-header-inner">
+        <p class="hero-kicker" style="margin-bottom:20px;">Contact</p>
+        <h1>Let's talk.</h1>
+        <p>If you're working on something real — an economic transition, a climate initiative, a policy question about
+          AI and information markets, or research that isn't reaching the people who need it — and the gap between what
+          you know and what your audience understands is costing you, reach out.</p>
+      </div>
+    </div>
+
+    <div class="contact-body">
+      <div class="contact-body-inner">
+
+        <form class="contact-form" onsubmit="handleSubmit(event)">
+          <div class="form-group">
+            <label>Name</label>
+            <input type="text" placeholder="Your name" required>
+          </div>
+          <div class="form-group">
+            <label>Organization</label>
+            <input type="text" placeholder="Where you work">
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" placeholder="your@email.com" required>
+          </div>
+          <div class="form-group">
+            <label>What are you working on?</label>
+            <textarea placeholder="Tell me about the problem you're trying to solve."></textarea>
+          </div>
+          <button type="submit" class="btn" style="align-self:flex-start;">Send message</button>
+          <p id="form-confirm" style="display:none;font-size:14px;color:var(--muted);margin-top:4px;">Thanks — I'll be
+            in touch shortly.</p>
+        </form>
+
+        <div class="contact-info">
+          <h3>Direct</h3>
+          <a href="mailto:chuck@tanowitzstrategies.com" class="contact-email">chuck@tanowitzstrategies.com</a>
+          <p class="contact-info-note">I work with economic development agencies, climate organizations, journalism
+            funders, research institutions, and policy shops. If you're doing serious work that isn't landing with the
+            audience that controls its future, that's the conversation I'm built for.</p>
+        </div>
+
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ── FOOTER ─────────────────────────────────────────────── -->
+  <footer>
+    <div class="footer-inner">
+      <span class="footer-logo">Tanowitz Strategies</span>
+      <ul class="footer-links">
+        <li><a onclick="showPage('home')">Home</a></li>
+        <li><a onclick="showPage('work')">Work</a></li>
+        <li><a onclick="showPage('about')">About</a></li>
+        <li><a onclick="showPage('writing')">Writing</a></li>
+        <li><a onclick="showPage('contact')">Contact</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script>
+    function showPage(id) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+      document.getElementById('page-' + id).classList.add('active');
+      document.getElementById('nav-' + id).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function handleSubmit(e) {
+      e.preventDefault();
+      document.getElementById('form-confirm').style.display = 'block';
+      e.target.querySelector('button').disabled = true;
+      e.target.querySelector('button').textContent = 'Sent';
+    }
+  </script>
+
+</body>
+
+</html>
